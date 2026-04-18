@@ -1,0 +1,20 @@
+[Unit]
+Description=MoneyStake API Backend
+After=network.target
+
+[Service]
+Type=notify
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/var/www/moneystake/moneystake/backend
+Environment="PATH=/var/www/moneystake/moneystake/backend/venv/bin"
+ExecStart=/var/www/moneystake/moneystake/backend/venv/bin/gunicorn --config gunicorn_config.py app:app
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=5
+PrivateTmp=true
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
